@@ -20,17 +20,13 @@ At each phase boundary:
 
 Keep the current phase open if a required source, tool, or decision prevents its completion. State what remains and what would unblock it; continue independent work within that phase. Resume interrupted runs from the earliest incomplete phase using the saved checkpoint. When the user requests only selected phases, apply these gates to the selected phases in their normal order and validate any prerequisite data supplied from earlier phases.
 
-## CSV update after every run
+## Excel workbook update after every run
 
-Provide updated, downloadable CSV files after every research run, including partial runs, blocked runs, and runs with no new findings. A run is one execution session or research batch that produces a progress handoff; it need not complete a phase. Exporting a partial run does not satisfy the phase gate or permit work on a later phase.
+Provide one updated, downloadable `.xlsx` workbook after every research run, including partial runs, blocked runs, and runs with no new findings. Use modern Excel `.xlsx`, not legacy `.xls` or separate CSV deliverables. A run is one execution session or research batch producing a progress handoff; exporting a partial workbook does not satisfy a phase gate.
 
-- Maintain `companies.csv` as the cumulative company list, with one row per company, and export it after every run. Include the company code or temporary tracking reference, ALL CAPS company name, mandatory company details, per-field confidence, sources, check dates, and research status. Preserve prior verified values unless new evidence supports a correction.
-- Start `contacts.csv` and `contact_assignments.csv` during Phase 1 leadership research; enrich those same contacts in Phase 2. Start separate cumulative `projects.csv` and `sustainability.csv` in their respective phases. Export each table that has been started after every subsequent run, including its existing rows when unchanged. Link records through the company code or temporary tracking reference; preserve distinct contacts, regional assignments, and projects rather than multiplying company rows.
-- Export `evidence.csv` with record reference, field, value, confidence, source URL, date checked, and verification notes. Include the code lookup and duplicate redirects as CSVs when populated.
-- Export `run_status.csv` with run identifier, timestamp and timezone, scoped geography, current phase, each phase's status, records completed, documented exceptions, pending records, changes made this run, blockers, and next action. Use `NOT STARTED`, `IN PROGRESS`, `BLOCKED`, or `COMPLETE` for phase status. Explicitly state when a run made no data changes.
-- Keep timestamped run snapshots alongside the latest cumulative exports so each delivered update can be recovered. Resume from the latest authoritative checkpoint rather than an older snapshot.
-- Write UTF-8 CSVs with headers and standard CSV quoting for commas, quotes, and line breaks. Preserve company codes as text, including their numeric suffixes. Mark fields belonging to phases not yet started as `NOT RESEARCHED`, distinct from `NOT FOUND` after attempted research.
-- At every handoff, link the updated company CSV and all other exported CSVs. State the current phase, changes in the run, and remaining work. If export fails, report the failure and retain the checkpoint; claim delivery only after files exist.
+Read [references/workbook.md](references/workbook.md) before creating or updating the deliverable, and use the available spreadsheet-authoring skill and tools. Sheet 1 must be `Dashboard`, sheet 2 must be `Master`, and all supporting data must remain in the same workbook. Start the complete workbook structure in Phase 1 and preserve it across runs. Keep `company-research-enrichment.xlsx` as the latest cumulative deliverable and retain timestamped workbook snapshots. Resume from the latest authoritative checkpoint.
+
+At each handoff, link the workbook and state the current phase, changes, blockers, and remaining work. Record a no-change run explicitly. Preserve prior verified values unless evidence supports a correction. If export fails, retain the checkpoint and report the failure; claim delivery only after the workbook exists and has been validated.
 
 ## Establish scope
 
@@ -79,7 +75,7 @@ Phase completion: every discovered candidate has an identity disposition (canoni
 
 ## ICP and regional responsibility mapping
 
-One company may have multiple leaders for different regions. Keep one company record and one contact identity per person per company. Represent each distinct current responsibility in `contact_assignments.csv`; multiple assignments may link to the same contact. Separate legally distinct subsidiaries according to the company identity rules.
+One company may have multiple leaders for different regions. Keep one company record and one contact identity per person per company. Represent each distinct current responsibility in the `Contact Assignments` sheet; multiple assignments may link to the same contact. Separate legally distinct subsidiaries according to the company identity rules.
 
 Keep these concepts separate: company headquarters, a person's office or base location, the company's operating footprint, and the region the person actually oversees. Neither HQ nor a person's location establishes decision-making coverage. Preserve the exact published title, including regional qualifiers; a regional CEO must not automatically become the company-wide CEO.
 
@@ -138,6 +134,6 @@ Phase completion: each sustainability finding is classified as a stated intent, 
 
 ## Deliverable and final checks
 
-Provide the CSV updates required above at the user's chosen destination, alongside any additional requested format. Use linked company, contact, project, and sustainability tables plus an evidence table keyed by record and field. Keep the code lookup and duplicate redirects with the dataset.
+Provide the Excel workbook required above at the user's chosen destination. Validate the Dashboard, Master, and all supporting sheets using the workbook reference. Keep company codes, contact IDs, assignment IDs, sources, confidence, and research checkpoints consistent throughout the workbook.
 
 Before delivery, check unique company codes, alias matches, subsidiary relationships, linked-record integrity, ALL CAPS company names, HQ Maps check status, and field-level confidence. Surface unresolved identities, conflicting HQ/website details, and coverage gaps. Report companies found, duplicates consolidated, contacts enriched, and outstanding verification work. Research and enrichment alone do not authorize outreach to contacts.
