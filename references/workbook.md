@@ -44,6 +44,20 @@ Include company identity and aliases, website and HQ verification, segments, ope
 
 Avoid joining every project to every contact, which would multiply unrelated rows. Company-level projects and certifications remain in their own sheets. Dashboard totals must count distinct entities using IDs, not repeated Master rows, and avoid summing repeated company size values across contacts.
 
+### Living company description
+
+Add `Company Description` and `Description Updated` columns to Master, with the canonical description also stored in Companies. Keep one description per company and repeat the same current text wherever that company appears in Master. Place it near company identity so the profile is easy to find.
+
+Write a concise plain-language paragraph, normally 80–150 words or shorter when evidence is limited, covering the major known facts: trading name and registered legal entity, HQ, specialty and business segments, operating regions, project portfolio and scale, and sustainability intent or certifications. Include relevant size measures and distinguishing capabilities where evidenced. Explain the company in descriptive words rather than merely concatenating column labels. Preserve ALL CAPS for company names within the paragraph.
+
+Distinguish projects found during research from the company's total portfolio: say “Research has identified 12 projects” unless a sourced company-wide total supports a stronger claim. Label company-reported counts and their dates. Describe sustainability commitments as stated intent and certification achievements only according to their verified status. When sustainability research has not begun, say it is pending; an absence of findings does not establish an absence of intent. Include only useful, material gaps rather than filling the paragraph with missing-value markers.
+
+Generate the paragraph from sourced structured fields and linked project/sustainability records. Retain evidence links for the underlying claims and flag disputed or low-confidence claims explicitly, or omit them until resolved. Do not invent specialties, legal-registration status, project counts, size, or sustainability intent. Use the legal entity name when known without implying its registration was independently verified unless evidence supports that statement.
+
+Refresh the description after every run that changes relevant company findings, including corrections and later-phase research, and record the update date. Retain earlier descriptions in the timestamped workbook snapshots. Preserve the date when the description remains unchanged. Phase 1 descriptions should grow into fuller profiles as Phases 3 and 4 add evidence.
+
+Include the full description in the Dashboard search index so users can find companies through descriptive queries about their specialty, segments, regions, scale, projects, and sustainability activity. Keep structured fields available for precise filters; the narrative supplements them. Before delivery, confirm that descriptions agree with current underlying records, that repeated Master rows show the canonical text, and that a known phrase in a description returns the correct company in dashboard search.
+
 ## Workbook validation and delivery
 
 - Use consistent Excel table styles, header filters, frozen panes, sensible number/date formats, text formatting for codes/phone numbers, clickable source links, and restrained confidence/status colors.
