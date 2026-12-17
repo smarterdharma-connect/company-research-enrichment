@@ -22,11 +22,17 @@ Keep the current phase open if a required source, tool, or decision prevents its
 
 ## Excel workbook update after every run
 
-Provide one updated, downloadable `.xlsx` workbook after every research run, including partial runs, blocked runs, and runs with no new findings. Use modern Excel `.xlsx`, not legacy `.xls` or separate CSV deliverables. A run is one execution session or research batch producing a progress handoff; exporting a partial workbook does not satisfy a phase gate.
+Provide one updated, downloadable `.xlsx` workbook after every research run, including partial runs, blocked runs, and runs with no new findings. Use modern Excel `.xlsx`, not legacy `.xls`. The separate Apollo upload CSV below is an additional deliverable; the workbook remains the complete master. A run is one execution session or research batch producing a progress handoff; exporting a partial workbook does not satisfy a phase gate.
 
 Read [references/workbook.md](references/workbook.md) before creating or updating the deliverable, and use the available spreadsheet-authoring skill and tools. Sheet 1 must be `Dashboard`, sheet 2 must be `Master`, and all supporting data must remain in the same workbook. Start the complete workbook structure in Phase 1 and preserve it across runs. Keep `company-research-enrichment.xlsx` as the latest cumulative deliverable and retain timestamped workbook snapshots. Resume from the latest authoritative checkpoint.
 
 At each handoff, link the workbook and state the current phase, changes, blockers, and remaining work. Record a no-change run explicitly. Preserve prior verified values unless evidence supports a correction. If export fails, retain the checkpoint and report the failure; claim delivery only after the workbook exists and has been validated.
+
+## Separate Apollo contact upload CSV
+
+Read [references/apollo-export.md](references/apollo-export.md) when exporting identified contacts. After the Phase 1 completion gate, generate `apollo-contacts-upload.csv` for named contacts with a resolved company association and official company domain. Export it alongside the Excel workbook on that and subsequent runs. A missing individual email must not delay this export: leave Email blank for later enrichment. Refresh available individual emails after Phase 2 and in subsequent runs without changing the phase order.
+
+Use the bundled header template at [assets/apollo-contacts-template.csv](assets/apollo-contacts-template.csv). Populate only First Name, Last Name, Company Name, Email, and Company Domain by default. Email means the named person's attributable business email, never a company routing mailbox. Preserve other template columns as blank unless the user requests them. The reference defines name handling, domain normalization, deduplication, review exclusions, and validation. Generating this file does not authorize uploading it into Apollo or consuming enrichment credits.
 
 ## Establish scope
 
@@ -71,7 +77,7 @@ For conflicts, retain competing values and sources in notes, explain the selecte
 6. Collect leadership names, current designations, and profile URLs. Prefer the official website; use credible listing websites and directories second. Record evidence of current employment where available.
 7. Identify leaders or decision-makers matching the attached ICP, with matched persona(s), matching title, match reason, criteria version, and confidence. Keep the company's segment separate from a contact's ICP fit. Search both central leadership and regional or city leadership in the scoped operating regions; record each person's responsibility using the mapping rules below.
 
-Phase completion: every discovered candidate has an identity disposition (canonical company, duplicate linked to a canonical record, or unresolved candidate). Every retained company has mandatory fields populated or explicitly marked missing, with field-level evidence and HQ verification status. Leadership research covers central and scoped regional roles, and each identified contact has an ICP disposition and responsibility mapping or a documented unknown. Log regions where no qualifying leader was found after research.
+Phase completion: every discovered candidate has an identity disposition (canonical company, duplicate linked to a canonical record, or unresolved candidate). Every retained company has mandatory fields populated or explicitly marked missing, with field-level evidence and HQ verification status. Leadership research covers central and scoped regional roles, and each identified contact has an ICP disposition and responsibility mapping or a documented unknown. Log regions where no qualifying leader was found after research. Once this gate passes, generate the separate Apollo CSV from eligible named contacts and document exclusions; keep unresolved records in the workbook.
 
 ## ICP and regional responsibility mapping
 
@@ -134,6 +140,6 @@ Phase completion: each sustainability finding is classified as a stated intent, 
 
 ## Deliverable and final checks
 
-Provide the Excel workbook required above at the user's chosen destination. Validate the Dashboard, Master, and all supporting sheets using the workbook reference. Keep company codes, contact IDs, assignment IDs, sources, confidence, and research checkpoints consistent throughout the workbook.
+Provide the Excel workbook and, after the Phase 1 completion gate, the separate Apollo contact CSV at the user's chosen destination. Validate the Dashboard, Master, and all supporting sheets using the workbook reference, and validate the CSV using the Apollo export reference. Keep company codes, contact IDs, assignment IDs, sources, confidence, and research checkpoints consistent throughout the workbook. Report CSV rows exported, rows with individual emails, and records held for review.
 
 Before delivery, check unique company codes, alias matches, subsidiary relationships, linked-record integrity, ALL CAPS company names, HQ Maps check status, and field-level confidence. Surface unresolved identities, conflicting HQ/website details, and coverage gaps. Report companies found, duplicates consolidated, contacts enriched, and outstanding verification work. Research and enrichment alone do not authorize outreach to contacts.
