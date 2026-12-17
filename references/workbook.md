@@ -1,6 +1,6 @@
 # Excel workbook specification
 
-Deliver one cumulative `.xlsx` workbook after every run. All research data, evidence, summaries, and controls belong in that workbook. Retain timestamped snapshots separately for recovery. Use spreadsheet-authoring tools that preserve formulas, Excel tables, hyperlinks, formatting, and the requested interactions.
+Deliver one cumulative `.xlsx` workbook after every run. All research data, evidence, summaries, and controls belong in that workbook. Also deliver the separate Apollo contact CSV after the Phase 1 completion gate, following [apollo-export.md](apollo-export.md); this minimal import file supplements the complete workbook. Retain timestamped snapshots separately for recovery. Use spreadsheet-authoring tools that preserve formulas, Excel tables, hyperlinks, formatting, and the requested interactions.
 
 ## Sheet order and contents
 
@@ -65,4 +65,4 @@ Include the full description in the Dashboard search index so users can find com
 - Record phase status as `NOT STARTED`, `IN PROGRESS`, `BLOCKED`, or `COMPLETE`. Preserve phase gates despite partial exports.
 - Recalculate formulas, check for formula errors and broken references, and inspect rendered Dashboard and Master layouts before delivery. Confirm all support sheets, rows, columns, links, and Excel table ranges are included in the export.
 - Test combined company/function/region filters, a known term from a supporting sheet, a numerical size range, unknown-size records, reset behavior, and a no-match search. Confirm selected metrics and displayed counts agree with distinct IDs in the source sheets. Recheck when relevant data or controls change.
-- Save the latest workbook and timestamped snapshot after validation and link the latest `.xlsx` at every handoff. Summarize updates and any actual compatibility limitations. Do not deliver separate CSV files unless explicitly requested later.
+- Save the latest workbook and timestamped snapshot after validation and link the latest `.xlsx` at every handoff. After the Phase 1 completion gate, also link `apollo-contacts-upload.csv`. In Run Status, record Apollo export time, eligible/exported rows, rows with individual emails, review exclusions, and whether the export changed. Keep regional assignments and provenance in the workbook even though they are omitted from the minimal CSV. Summarize updates and any actual compatibility limitations.
